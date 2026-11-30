@@ -9,6 +9,9 @@ const INPUT_CLASS =
 
 const LABEL_CLASS = "mb-1.5 block text-sm font-medium text-ocean-900";
 
+// Catches a missing @ or dot, spaces and a one-letter ending. Real delivery is not checked.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 const TRIP_TYPES = ["Family", "Honeymoon", "Group", "Corporate", "Solo"] as const;
 
 type FormState = {
@@ -69,6 +72,11 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
   });
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [emailTouched, setEmailTouched] = useState(false);
+  const emailError =
+    emailTouched && form.email.trim() && !EMAIL_RE.test(form.email.trim())
+      ? "That email address does not look right. Check it for a missing @ or domain, for example name@example.com."
+      : null;
 
   const waMessage = useMemo(() => buildWhatsAppMessage(form), [form]);
   const waHref = whatsappLink(waMessage);
@@ -82,12 +90,18 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    setEmailTouched(true);
     if (!form.name.trim()) {
       setError("Please tell us your name.");
       return;
     }
     if (!form.email.trim() && !form.phone.trim()) {
       setError("Please share an email or phone number so we can reach you.");
+      return;
+    }
+    if (form.email.trim() && !EMAIL_RE.test(form.email.trim())) {
+      setError(null);
+      document.getElementById("email")?.focus();
       return;
     }
 
@@ -203,9 +217,17 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
             type="email"
             value={form.email}
             onChange={(e) => update("email", e.target.value)}
-            className={INPUT_CLASS}
+            onBlur={() => setEmailTouched(true)}
+            aria-invalid={emailError ? true : undefined}
+            aria-describedby={emailError ? "email-error" : undefined}
+            className={`${INPUT_CLASS}${emailError ? " !border-red-500 focus:!ring-red-500/20" : ""}`}
             placeholder="Your email"
           />
+          {emailError ? (
+            <p id="email-error" role="alert" className="mt-1.5 text-sm font-medium text-red-700">
+              {emailError}
+            </p>
+          ) : null}
         </div>
 
         <div>
