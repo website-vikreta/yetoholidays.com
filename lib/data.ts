@@ -706,8 +706,8 @@ export const destinations: Destination[] = [
 export const getDestination = (slug: string) =>
   destinations.find((d) => d.slug === slug);
 
-/** Home page features these six, in this order. */
-const FEATURED_ORDER = ["dubai", "vietnam", "thailand", "singapore", "europe", "malaysia"];
+/** Home page features these six, in this order. Maldives leads; it has no package yet, so its card says price on request. */
+const FEATURED_ORDER = ["maldives", "dubai", "vietnam", "thailand", "singapore", "europe"];
 export const featuredDestinations = FEATURED_ORDER.map(
   (slug) => destinations.find((d) => d.slug === slug)!,
 );
