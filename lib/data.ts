@@ -33,7 +33,7 @@ export type Package = {
 };
 
 /** ISO country code for the flag icon. Europe uses the EU flag. */
-export type FlagCode = "AE" | "VN" | "TH" | "SG" | "EU" | "MY" | "ID" | "IN" | "LK" | "NP" | "BT";
+export type FlagCode = "AE" | "VN" | "TH" | "SG" | "EU" | "MY" | "ID" | "IN" | "LK" | "NP" | "BT" | "MV";
 
 /** Groups used by the destination filter chips. */
 export type Area = "asia" | "gulf" | "europe" | "india";
@@ -682,6 +682,22 @@ export const destinations: Destination[] = [
     images: [U("1506905925346-21bda4d32df4")],
     bestTime: "March to May, September to November",
     blurb: "Paro Taktsang, Thimphu, Punakha Dzong and the Phobjikha Valley. A dzong is a fortress-monastery.",
+    featured: false,
+    packages: [],
+  },
+  {
+    slug: "maldives",
+    name: "Maldives",
+    flag: "MV",
+    code: "MLE",
+    country: "Maldives",
+    region: "international",
+    area: "asia",
+    places: "Malé, Ari Atoll, Maafushi",
+    highlights: ["Overwater villas", "Coral reefs", "Sandbank picnics", "Sunset cruise"],
+    images: [U("1514282401047-d79a71a590e8"), U("1573843981267-be1999ff37cd")],
+    bestTime: "November to April",
+    blurb: "Island resorts and overwater villas, each on its own island, reached by speedboat or seaplane from Malé. Tell us your dates and budget and we will plan the stay.",
     featured: false,
     packages: [],
   },

@@ -9,7 +9,7 @@ import { destinations } from "@/lib/data";
 export const metadata: Metadata = {
   title: "All Destinations",
   description:
-    "Browse every Yeto Holidays destination: India, Europe, Dubai, Singapore, Malaysia, Vietnam, Thailand, Indonesia, Sri Lanka, Nepal and Bhutan.",
+    "Browse every Yeto Holidays destination: India, Europe, Dubai, Singapore, Malaysia, Vietnam, Thailand, Indonesia, Sri Lanka, Nepal, Bhutan and Maldives.",
 };
 
 export default function DestinationsPage() {
