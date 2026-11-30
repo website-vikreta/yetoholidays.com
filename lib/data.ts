@@ -88,9 +88,6 @@ const DEFAULT_DEPOSIT_PERCENT = 25;
 const U = (id: string, w = 1400) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
 
-/** Ha Long Bay, Vietnam: a real destination we sell, same photo as the Vietnam card. */
-export const HERO_IMAGES = [U("1528127269322-539801943592", 2000)];
-
 export const EXPERIENCE_IMAGES = {
   travellers: [
     U("1488646953014-85cb44e25828"),
@@ -199,7 +196,7 @@ export const destinations: Destination[] = [
     area: "asia",
     places: "Hanoi, Ha Long Bay, Da Nang",
     highlights: ["Ha Long Bay","Ba Na Hills","Hoi An Old Town","Phu Quoc beaches"],
-    images: [U("1528127269322-539801943592"), U("1509923936072-1806e0cc3a7c"), U("1583417319070-4a69db38a482")],
+    images: [U("1528127269322-539801943592"), U("1583417319070-4a69db38a482")],
     bestTime: "November to April",
     blurb: "Hanoi, a Ha Long Bay cruise, Ba Na Hills and Hoi An in one trip, with the flight from Hanoi to Da Nang included.",
     featured: true,
@@ -695,6 +692,15 @@ const FEATURED_ORDER = ["dubai", "vietnam", "thailand", "singapore", "europe", "
 export const featuredDestinations = FEATURED_ORDER.map(
   (slug) => destinations.find((d) => d.slug === slug)!,
 );
+
+/** A destination's photos as slides for a cross-fading background. */
+export const slidesOf = (d: Destination) =>
+  d.images.map((src) => ({ src, alt: `${d.name}, ${d.country}` }));
+
+/** Home hero: Ha Long Bay first (the approved look), then one photo from each other featured destination. */
+export const HERO_SLIDES = [...featuredDestinations]
+  .sort((a, b) => Number(b.slug === "vietnam") - Number(a.slug === "vietnam"))
+  .map((d) => slidesOf(d)[0]);
 
 /** The package whose price and length headline a destination, if any. */
 export const leadPackage = (d: Destination): Package | undefined => d.packages[0];

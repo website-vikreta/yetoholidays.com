@@ -5,7 +5,8 @@ import Flag from "@/components/Flag";
 import Ticket from "@/components/ui/Ticket";
 import WaveEdge from "@/components/ui/WaveEdge";
 import { ButtonLink } from "@/components/ui";
-import { destinations, getDestination } from "@/lib/data";
+import Backdrop from "@/components/ui/Backdrop";
+import { destinations, getDestination, slidesOf } from "@/lib/data";
 import { whatsappLink } from "@/lib/site";
 
 type PageParams = { slug: string };
@@ -50,8 +51,12 @@ export default async function BookPage({
 
   return (
     <div className="bg-sand-50">
-      <section className="bg-ocean-900 pb-20 pt-28 sm:pb-24 sm:pt-32">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <section className="relative overflow-hidden bg-ocean-900 pb-20 pt-28 sm:pb-24 sm:pt-32">
+        <div aria-hidden="true" className="absolute inset-0">
+          <Backdrop slides={slidesOf(destination)} priority />
+          <div className="absolute inset-0 bg-ocean-950/55" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
           <span className="inline-block text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-sand-300">
             Book now
           </span>

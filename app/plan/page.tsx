@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { site, whatsappDisplay } from "@/lib/site";
 import Ticket from "@/components/ui/Ticket";
+import Backdrop from "@/components/ui/Backdrop";
 import WaveEdge from "@/components/ui/WaveEdge";
+import { getDestination, slidesOf } from "@/lib/data";
 import PlanForm from "./PlanForm";
 
 export const metadata: Metadata = {
@@ -42,6 +44,9 @@ export default async function PlanPage({
     travellers: /^[1-9]\d?$/.test(travellers) ? travellers : "2",
   };
 
+  // "bali" was its own destination in the first demo; it now lives in Indonesia.
+  const destination = getDestination(initial.destination === "bali" ? "indonesia" : initial.destination);
+
   const hasContact = Boolean(
     site.contact.whatsapp || site.contact.phone || site.contact.email,
   );
@@ -49,8 +54,14 @@ export default async function PlanPage({
   return (
     <div className="bg-sand-50">
       {/* Hero */}
-      <section className="bg-ocean-900 pb-20 pt-28 sm:pb-24 sm:pt-32">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <section className="relative overflow-hidden bg-ocean-900 pb-20 pt-28 sm:pb-24 sm:pt-32">
+        {destination ? (
+          <div aria-hidden="true" className="absolute inset-0">
+            <Backdrop slides={slidesOf(destination)} priority />
+            <div className="absolute inset-0 bg-ocean-950/55" />
+          </div>
+        ) : null}
+        <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
           <h1 className="max-w-xl font-display text-3xl leading-[1.1] text-white sm:text-4xl lg:text-5xl">
             Plan my trip
           </h1>

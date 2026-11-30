@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Flag from "@/components/Flag";
 import Parallax from "@/components/motion/Parallax";
 import DestinationTicket from "@/components/sections/DestinationTicket";
-import SmartImage from "@/components/SmartImage";
+import Backdrop from "@/components/ui/Backdrop";
 import Divider from "@/components/ui/Divider";
 import Ticket from "@/components/ui/Ticket";
 import { ButtonLink } from "@/components/ui";
@@ -14,6 +14,7 @@ import {
   formatStay,
   getDestination,
   leadPackage,
+  slidesOf,
 } from "@/lib/data";
 import { whatsappLink } from "@/lib/site";
 
@@ -95,14 +96,7 @@ export default async function DestinationPage({
       <section className="relative flex h-[70svh] min-h-[480px] w-full items-end overflow-hidden bg-ocean-950">
         <div className="absolute inset-0 overflow-hidden">
           <Parallax speed={0.3} className="absolute inset-x-0 -inset-y-[15%]">
-            <SmartImage
-              src={destination.images}
-              alt={`${destination.name}, ${destination.country}`}
-              className="h-full w-full"
-              sizes="100vw"
-              priority
-              overlay="bottom"
-            />
+            <Backdrop slides={slidesOf(destination)} overlay="bottom" priority />
           </Parallax>
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-2 z-10">
