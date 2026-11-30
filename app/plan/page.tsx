@@ -34,12 +34,14 @@ export default async function PlanPage({
 }) {
   const query = await searchParams;
   const month = one(query.month);
-  const travellers = one(query.travellers);
-  // Only well-formed values reach the form: YYYY-MM and a whole number from 1 to 99.
+  const adults = one(query.adults);
+  const children = one(query.children);
+  // Only well-formed values reach the form: YYYY-MM, adults from 1 to 99, children from 0 to 99.
   const initial = {
     destination: one(query.destination),
     month: /^\d{4}-\d{2}$/.test(month) ? month : "",
-    travellers: /^[1-9]\d?$/.test(travellers) ? travellers : "2",
+    adults: /^[1-9]\d?$/.test(adults) ? adults : "2",
+    children: /^\d{1,2}$/.test(children) ? children : "0",
   };
 
   const hasContact = Boolean(
