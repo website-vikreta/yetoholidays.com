@@ -102,10 +102,10 @@ export const EXPERIENCE_IMAGES = {
     U("1522202176988-66273c2fd55f"),
     U("1517457373958-b7bdd4587205"),
   ],
+  // Only the first photo is shown. A couple, in portrait, so the tall arch crops cleanly.
   honeymoon: [
-    U("1520250497591-112f2f40a3f4"),
     U("1583939003579-730e3918a45a"),
-    U("1519741497674-611481863552"),
+    U("1520250497591-112f2f40a3f4"),
   ],
   corporate: [
     U("1517245386807-bb43f82c33c4"),
