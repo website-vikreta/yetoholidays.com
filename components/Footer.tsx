@@ -94,7 +94,7 @@ export default function Footer() {
               <p className="font-display text-sm italic text-sand-100">{site.tagline}</p>
             </div>
             <p className="mt-5 text-sm leading-relaxed text-white/60">
-              Yeto Holidays plans international and domestic holidays,
+              Yeto Holidays plans international holidays,
               honeymoons, group tours and corporate trips from our office in
               Dharampeth, Nagpur.
             </p>

@@ -74,7 +74,7 @@ export default function Hero() {
               Plan your next holiday with Yeto
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
-              International and domestic trips, group departures, honeymoons and
+              International trips, group departures, honeymoons and
               corporate travel, planned by our team in Nagpur.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">

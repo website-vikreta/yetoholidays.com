@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     template: "%s | Yeto Holidays",
   },
   description:
-    "Yeto Holidays plans international and domestic holidays, honeymoons, group tours and corporate trips from our office in Dharampeth, Nagpur.",
+    "Yeto Holidays plans international holidays, honeymoons, group tours and corporate trips from our office in Dharampeth, Nagpur.",
   keywords: [
     "Yeto Holidays",
     "travel agency",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Yeto Holidays | Travel agency in Nagpur",
     description:
-      "Yeto Holidays plans international and domestic holidays, honeymoons, group tours and corporate trips from our office in Dharampeth, Nagpur.",
+      "Yeto Holidays plans international holidays, honeymoons, group tours and corporate trips from our office in Dharampeth, Nagpur.",
     siteName: site.name,
     type: "website",
     locale: "en_IN",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Yeto Holidays | Travel agency in Nagpur",
     description:
-      "Yeto Holidays plans international and domestic holidays, honeymoons, group tours and corporate trips from our office in Dharampeth, Nagpur.",
+      "Yeto Holidays plans international holidays, honeymoons, group tours and corporate trips from our office in Dharampeth, Nagpur.",
   },
 };
 
