@@ -17,11 +17,14 @@ type FormState = {
   phone: string;
   destination: string;
   month: string;
-  travellers: string;
+  adults: string;
+  children: string;
   tripType: (typeof TRIP_TYPES)[number];
   budget: string;
   message: string;
 };
+
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 function buildWhatsAppMessage(form: FormState): string {
   const destinationLabel =
@@ -38,7 +41,7 @@ function buildWhatsAppMessage(form: FormState): string {
     form.phone ? `Phone: ${form.phone}` : null,
     `Destination: ${destinationLabel || "-"}`,
     form.month ? `Travel month: ${form.month}` : null,
-    form.travellers ? `Travellers: ${form.travellers}` : null,
+    `Travellers: ${plural(Number(form.adults) || 1, "adult")}${Number(form.children) > 0 ? `, ${plural(Number(form.children), "child", "children")}` : ""}`,
     `Trip type: ${form.tripType}`,
     form.budget ? `Approx. budget per person: ${form.budget}` : null,
     form.message ? `Message: ${form.message}` : null,
@@ -48,7 +51,7 @@ function buildWhatsAppMessage(form: FormState): string {
 }
 
 /** Values the hero ticket and destination pages put in the URL, read on the server. */
-export type PlanInitial = { destination: string; month: string; travellers: string };
+export type PlanInitial = { destination: string; month: string; adults: string; children: string };
 
 export default function PlanForm({ initial }: { initial: PlanInitial }) {
   // "bali" was its own destination in the first demo; it now lives in Indonesia.
@@ -62,7 +65,8 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
       ? initialDestination
       : "",
     month: initial.month,
-    travellers: initial.travellers,
+    adults: initial.adults,
+    children: initial.children,
     tripType: "Family",
     budget: "",
     message: "",
@@ -244,16 +248,35 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
         </div>
 
         <div>
-          <label htmlFor="travellers" className={LABEL_CLASS}>
-            Number of travellers
+          <label htmlFor="adults" className={LABEL_CLASS}>
+            Adults
           </label>
           <input
-            id="travellers"
-            name="travellers"
+            id="adults"
+            name="adults"
             type="number"
             min={1}
-            value={form.travellers}
-            onChange={(e) => update("travellers", e.target.value)}
+            max={20}
+            inputMode="numeric"
+            value={form.adults}
+            onChange={(e) => update("adults", e.target.value)}
+            className={INPUT_CLASS}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="children" className={LABEL_CLASS}>
+            Children
+          </label>
+          <input
+            id="children"
+            name="children"
+            type="number"
+            min={0}
+            max={20}
+            inputMode="numeric"
+            value={form.children}
+            onChange={(e) => update("children", e.target.value)}
             className={INPUT_CLASS}
           />
         </div>
@@ -279,7 +302,7 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
           </select>
         </div>
 
-        <div className="sm:col-span-2">
+        <div>
           <label htmlFor="budget" className={LABEL_CLASS}>
             Approximate budget per person
           </label>
