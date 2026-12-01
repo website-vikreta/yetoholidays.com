@@ -102,6 +102,8 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
     e.preventDefault();
 
     setEmailTouched(true);
+    setAttempted(true);
+
     if (!form.name.trim()) {
       document.getElementById("name")?.focus();
       return;
@@ -111,7 +113,6 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
       return;
     }
     if (form.email.trim() && !EMAIL_RE.test(form.email.trim())) {
-      setError(null);
       document.getElementById("email")?.focus();
       return;
     }
@@ -236,12 +237,17 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
             type="email"
             value={form.email}
             onChange={(e) => update("email", e.target.value)}
-            aria-invalid={missingContact ? true : undefined}
-            aria-describedby={missingContact ? "contact-error" : undefined}
-            className={INPUT_CLASS + (missingContact ? INVALID_CLASS : "")}
+            onBlur={() => setEmailTouched(true)}
+            aria-invalid={emailError || missingContact ? true : undefined}
+            aria-describedby={emailError ? "email-error" : missingContact ? "contact-error" : undefined}
+            className={INPUT_CLASS + (emailError || missingContact ? INVALID_CLASS : "")}
             placeholder="Your email"
           />
-          {missingContact ? (
+          {emailError ? (
+            <p id="email-error" role="alert" className={ERROR_CLASS}>
+              {emailError}
+            </p>
+          ) : missingContact ? (
             <p id="contact-error" role="alert" className={ERROR_CLASS}>
               Please share an email or phone number so we can reach you.
             </p>

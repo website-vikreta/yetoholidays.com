@@ -32,8 +32,8 @@ export type Package = {
   inclusions: string[];
 };
 
-/** ISO country code for the flag icon. Europe uses the EU flag. */
-export type FlagCode = "AE" | "VN" | "TH" | "SG" | "EU" | "MY" | "ID" | "IN" | "LK" | "NP" | "BT" | "MV";
+/** ISO country code for the flag icon. */
+export type FlagCode = "AE" | "VN" | "TH" | "SG" | "MY" | "ID" | "LK" | "NP" | "BT" | "MV";
 
 /** Groups used by the destination filter chips. */
 export type Area = "asia" | "gulf" | "india";
@@ -596,7 +596,7 @@ export const getDestination = (slug: string) =>
   destinations.find((d) => d.slug === slug);
 
 /** Home page features these six, in this order. Maldives leads; it has no package yet, so its card says price on request. */
-const FEATURED_ORDER = ["maldives", "dubai", "vietnam", "thailand", "singapore", "europe"];
+const FEATURED_ORDER = ["maldives", "dubai", "vietnam", "thailand", "singapore", "indonesia"];
 export const featuredDestinations = FEATURED_ORDER.map(
   (slug) => destinations.find((d) => d.slug === slug)!,
 );
