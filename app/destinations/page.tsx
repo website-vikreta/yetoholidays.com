@@ -2,18 +2,19 @@ import type { Metadata } from "next";
 import Parallax from "@/components/motion/Parallax";
 import Divider from "@/components/ui/Divider";
 import DestinationGrid from "@/components/DestinationGrid";
-import SmartImage from "@/components/SmartImage";
+import Backdrop from "@/components/ui/Backdrop";
 import { Section, SectionHeading } from "@/components/ui";
-import { destinations } from "@/lib/data";
+import { destinations, slidesOf } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "All Destinations",
   description:
-    "Browse every Yeto Holidays destination: India, Europe, Dubai, Singapore, Malaysia, Vietnam, Thailand, Indonesia, Sri Lanka, Nepal and Bhutan.",
+    "Browse every Yeto Holidays destination: Dubai, Singapore, Malaysia, Vietnam, Thailand, Indonesia, Sri Lanka, Nepal and Bhutan.",
 };
 
 export default function DestinationsPage() {
-  const heroImages = destinations.flatMap((d) => d.images).slice(0, 6);
+  // One photo from each of the first six destinations.
+  const heroSlides = destinations.slice(0, 6).map((d) => slidesOf(d)[0]);
 
   return (
     <div className="bg-sand-50">
@@ -21,14 +22,7 @@ export default function DestinationsPage() {
       <section className="relative flex h-[45svh] min-h-[320px] w-full items-end overflow-hidden bg-ocean-950">
         <div className="absolute inset-0 overflow-hidden">
           <Parallax speed={0.3} className="absolute inset-x-0 -inset-y-[15%]">
-            <SmartImage
-              src={heroImages}
-              alt={`${destinations[0].name}, ${destinations[0].country}`}
-              className="h-full w-full"
-              sizes="100vw"
-              priority
-              overlay="strong"
-            />
+            <Backdrop slides={heroSlides} priority />
           </Parallax>
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-3 z-10">
@@ -39,7 +33,7 @@ export default function DestinationsPage() {
             Every Yeto destination
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
-            Holidays across India, Asia, the Gulf and Europe.
+            Holidays across Asia and the Gulf.
           </p>
         </div>
       </section>

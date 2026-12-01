@@ -52,11 +52,8 @@ export default function DestinationTicket({
         <div className="grid h-full grid-cols-2 content-start gap-x-3 gap-y-3 p-4 sm:block sm:space-y-3 sm:p-3.5">
           <div>
             <p className="ticket-label">Destination</p>
-            {destination.code ? (
-              <p className="font-display text-xl leading-tight text-ocean-900">{destination.code}</p>
-            ) : (
-              <p className="font-display text-sm font-medium uppercase leading-tight tracking-wide text-ocean-900">Domestic</p>
-            )}
+            <p className="font-display text-xl leading-tight text-ocean-900">{destination.code}</p>
+
           </div>
           {pkg ? (
             <>

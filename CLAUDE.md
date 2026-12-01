@@ -13,8 +13,8 @@ Colours: ocean and sand tokens in `app/globals.css`.
 - All content comes from `lib/data.ts` (destinations, packages, departures, reviews, why-Yeto) and
   `lib/site.ts` (company facts, contact, socials, legal numbers). Components hardcode nothing.
 - Client facts: Yeto Holidays Private Limited, established 12 May 2022, CIN U63000MH2022PTC382509,
-  yetoholidays.com, Nagpur office (address in `lib/site.ts`). 11 destinations: India (domestic),
-  Europe, Dubai, Singapore, Malaysia, Vietnam, Thailand, Indonesia (Bali inside), Sri Lanka, Nepal,
+  yetoholidays.com, Nagpur office (address in `lib/site.ts`). 9 destinations: Dubai,
+  Singapore, Malaysia, Vietnam, Thailand, Indonesia (Bali inside), Sri Lanka, Nepal,
   Bhutan. Customers: families, youth, corporate equally.
 - Package CTAs: **Request a Quote** (`/plan?destination=slug`) and **Book Now** (`/book/[slug]`, holding
   page until payments are built). Payment is online only (Razorpay later); no cash or cheque wording.

@@ -31,10 +31,53 @@ const FIELD =
 const STEP_BTN =
   "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ocean-900/25 text-lg text-ocean-900 transition-colors hover:bg-ocean-50 disabled:opacity-40";
 
+/** A labelled number with minus and plus buttons. Submits as `name` in the GET form. */
+function Counter({ id, name, label, min, max, initial }: { id: string; name: string; label: string; min: number; max: number; initial: number }) {
+  const [value, setValue] = useState(initial);
+  const clamp = (n: number) => Math.min(max, Math.max(min, n));
+  return (
+    <div>
+      <label htmlFor={id} className="ticket-label block">
+        {label}
+      </label>
+      <div className="mt-1 flex items-center gap-3">
+        <button
+          type="button"
+          aria-label={`One fewer ${label.toLowerCase()}`}
+          className={STEP_BTN}
+          disabled={value <= min}
+          onClick={() => setValue((n) => clamp(n - 1))}
+        >
+          <span aria-hidden="true">&minus;</span>
+        </button>
+        <input
+          id={id}
+          name={name}
+          type="number"
+          min={min}
+          max={max}
+          inputMode="numeric"
+          value={value}
+          onChange={(e) => setValue(clamp(Number(e.target.value) || min))}
+          className="h-11 w-14 border-0 bg-transparent text-center text-lg font-semibold text-ocean-900 [appearance:textfield] focus:outline-none focus-visible:ring-0 [&::-webkit-inner-spin-button]:appearance-none"
+        />
+        <button
+          type="button"
+          aria-label={`One more ${label.toLowerCase()}`}
+          className={STEP_BTN}
+          disabled={value >= max}
+          onClick={() => setValue((n) => clamp(n + 1))}
+        >
+          <span aria-hidden="true">+</span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /** "Plan a trip" ticket. A GET form: /plan reads the values and prefills. Nothing is saved here. */
 export default function QuickPlanTicket() {
   const months = useSyncExternalStore(subscribe, clientMonths, () => serverMonths);
-  const [travellers, setTravellers] = useState(2);
 
   return (
     <Form action="/plan" aria-label="Plan a trip">
@@ -74,42 +117,8 @@ export default function QuickPlanTicket() {
                 </select>
               </div>
 
-              <div>
-                <label htmlFor="qp-travellers" className="ticket-label block">
-                  Travellers
-                </label>
-                <div className="mt-1 flex items-center gap-3">
-                  <button
-                    type="button"
-                    aria-label="One fewer traveller"
-                    className={STEP_BTN}
-                    disabled={travellers <= 1}
-                    onClick={() => setTravellers((n) => Math.max(1, n - 1))}
-                  >
-                    <span aria-hidden="true">&minus;</span>
-                  </button>
-                  <input
-                    id="qp-travellers"
-                    name="travellers"
-                    type="number"
-                    min={1}
-                    max={20}
-                    inputMode="numeric"
-                    value={travellers}
-                    onChange={(e) => setTravellers(Math.min(20, Math.max(1, Number(e.target.value) || 1)))}
-                    className="h-11 w-14 border-0 bg-transparent text-center text-lg font-semibold text-ocean-900 [appearance:textfield] focus:outline-none focus-visible:ring-0 [&::-webkit-inner-spin-button]:appearance-none"
-                  />
-                  <button
-                    type="button"
-                    aria-label="One more traveller"
-                    className={STEP_BTN}
-                    disabled={travellers >= 20}
-                    onClick={() => setTravellers((n) => Math.min(20, n + 1))}
-                  >
-                    <span aria-hidden="true">+</span>
-                  </button>
-                </div>
-              </div>
+              <Counter id="qp-adults" name="adults" label="Adults" min={1} max={20} initial={2} />
+              <Counter id="qp-children" name="children" label="Children" min={0} max={20} initial={0} />
             </div>
           </div>
         }
