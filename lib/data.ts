@@ -85,27 +85,28 @@ export type Review = {
 // TODO-CONFIRM: terms give a 25% to 50% range; confirm the per-package figure.
 const DEFAULT_DEPOSIT_PERCENT = 25;
 
-const U = (id: string, w = 1400) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
+// Pass h for a fixed crop. A tall arch fed a landscape photo upscales it and looks blurred.
+const U = (id: string, w = 1400, h?: number) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ""}&q=70`;
 
 export const EXPERIENCE_IMAGES = {
   travellers: [
-    U("1488646953014-85cb44e25828"),
+    U("1475503572774-15a45e5d60b9", 1200, 2400),
     U("1530789253388-582c481c54b0"),
     U("1469854523086-cc02fe5d8800"),
   ],
   group: [
-    U("1539635278303-d4002c07eae3"),
+    U("1529156069898-49953e39b3ac", 1200, 2400),
     U("1522202176988-66273c2fd55f"),
     U("1517457373958-b7bdd4587205"),
   ],
   // Only the first photo is shown. A couple, in portrait, so the tall arch crops cleanly.
   honeymoon: [
-    U("1583939003579-730e3918a45a"),
+    U("1537633552985-df8429e8048b", 1200, 2400),
     U("1520250497591-112f2f40a3f4"),
   ],
   corporate: [
-    U("1517245386807-bb43f82c33c4"),
+    U("1557804506-669a67965ba0", 1200, 2400),
     U("1524178232363-1fb2b075b655"),
     U("1552664730-d307ca884978"),
   ],

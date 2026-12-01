@@ -51,7 +51,8 @@ export default function YetoExperience() {
                       src={arch.images}
                       alt=""
                       className="h-full w-full"
-                      sizes="(max-width: 1024px) 50vw, 280px"
+                      sizes="(max-width: 1024px) 50vw, 320px"
+                      quality={85}
                     />
                   </Parallax>
                 </div>
