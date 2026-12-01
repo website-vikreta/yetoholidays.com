@@ -32,20 +32,20 @@ export type Package = {
   inclusions: string[];
 };
 
-/** ISO country code for the flag icon. Europe uses the EU flag. */
-export type FlagCode = "AE" | "VN" | "TH" | "SG" | "EU" | "MY" | "ID" | "IN" | "LK" | "NP" | "BT";
+/** ISO country code for the flag icon. */
+export type FlagCode = "AE" | "VN" | "TH" | "SG" | "MY" | "ID" | "LK" | "NP" | "BT";
 
 /** Groups used by the destination filter chips. */
-export type Area = "asia" | "gulf" | "europe" | "india";
+export type Area = "asia" | "gulf" | "india";
 
 export type Destination = {
   slug: string;
   name: string;
   flag: FlagCode;
-  /** Airport code of the main arrival city. Left out for domestic India. */
-  code?: string;
+  /** Airport code of the main arrival city. */
+  code: string;
   country: string;
-  region: "international" | "domestic";
+  region: "international";
   area: Area;
   /** Named places, shown on cards as a plain comma-separated line. */
   places: string;
@@ -392,94 +392,6 @@ export const destinations: Destination[] = [
     ],
   },
   {
-    slug: "europe",
-    name: "Europe",
-    flag: "EU",
-    code: "FCO / CDG",
-    country: "Italy, France and Switzerland",
-    region: "international",
-    area: "europe",
-    places: "Rome, Switzerland, Paris",
-    highlights: ["Eiffel Tower","Jungfraujoch","Venice canals","Swiss Alps"],
-    images: [U("1499856871958-5b9627545d1a"), U("1502602898657-3e91760cbb34"), U("1467269204594-9661b134dd2b")],
-    bestTime: "April to September",
-    blurb: "Rome, Venice, Lucerne, Jungfraujoch and Paris in ten days, by coach, with Indian dinners and a Yeto tour manager.",
-    featured: true,
-    packages: [
-      {
-        slug: "europe",
-        name: "Europe",
-        nights: 9,
-        days: 10,
-        fromPrice: 189900,
-        priceStatus: "placeholder",
-        depositPercent: DEFAULT_DEPOSIT_PERCENT,
-        itinerary: [
-          {
-            "day": "Day 1",
-            "title": "Arrive Rome",
-            "detail": "Transfer to your hotel and an evening walk to the Trevi Fountain."
-          },
-          {
-            "day": "Day 2",
-            "title": "Rome & Vatican City",
-            "detail": "Colosseum, Roman Forum, St. Peter's Basilica and the Vatican Museums."
-          },
-          {
-            "day": "Day 3",
-            "title": "Florence & Pisa",
-            "detail": "Travel north with a stop at the Leaning Tower and an evening in Florence."
-          },
-          {
-            "day": "Day 4",
-            "title": "Venice",
-            "detail": "St. Mark's Square, a gondola ride and the glass-blowing workshops of Murano."
-          },
-          {
-            "day": "Day 5",
-            "title": "Into Switzerland",
-            "detail": "Drive to Lucerne for Chapel Bridge and Lake Lucerne."
-          },
-          {
-            "day": "Day 6",
-            "title": "Jungfraujoch",
-            "detail": "Cogwheel train to the Top of Europe, Ice Palace and Sphinx observatory."
-          },
-          {
-            "day": "Day 7",
-            "title": "Mount Titlis & on to France",
-            "detail": "Rotair cable car and Cliff Walk, then evening travel towards Paris."
-          },
-          {
-            "day": "Day 8",
-            "title": "Paris city tour",
-            "detail": "Eiffel Tower, Seine river cruise, Louvre exterior and Champs-Élysées."
-          },
-          {
-            "day": "Day 9",
-            "title": "Disneyland Paris or free day",
-            "detail": "A full day at Disneyland, or Versailles and Montmartre at your own pace."
-          },
-          {
-            "day": "Day 10",
-            "title": "Departure",
-            "detail": "Transfer to Charles de Gaulle for your return flight."
-          }
-        ],
-        inclusions: [
-          "Return economy flights",
-          "3★/4★ hotels with daily breakfast",
-          "Indian dinners through the tour",
-          "All intercity coach travel",
-          "Jungfraujoch and Mount Titlis excursions",
-          "Seine river cruise",
-          "Schengen visa assistance",
-          "Yeto tour manager throughout"
-        ],
-      },
-    ],
-  },
-  {
     slug: "malaysia",
     name: "Malaysia",
     flag: "MY",
@@ -617,26 +529,6 @@ export const destinations: Destination[] = [
   // name well-known places only. Itinerary and price are shared on enquiry.
   // TODO-CONFIRM: packages, prices and photos for these four with the client.
   {
-    slug: "india",
-    name: "India",
-    flag: "IN",
-    country: "India",
-    region: "domestic",
-    area: "india",
-    places: "Taj Mahal, Jaipur, Kerala backwaters, Goa",
-    highlights: ["Taj Mahal", "Jaipur", "Kerala backwaters", "Goa beaches"],
-    images: [
-      U("1524492412937-b28074a5d7da"),
-      U("1477587458883-47145ed94245"),
-      U("1599661046289-e31897846e41"),
-    ],
-    bestTime: "October to March",
-    blurb:
-      "Forts and palaces in Rajasthan, backwaters in Kerala, beaches in Goa and mountains in the north. Tell us what you want and we will plan the route.",
-    featured: false,
-    packages: [],
-  },
-  {
     slug: "sri-lanka",
     name: "Sri Lanka",
     flag: "LK",
@@ -691,7 +583,7 @@ export const getDestination = (slug: string) =>
   destinations.find((d) => d.slug === slug);
 
 /** Home page features these six, in this order. */
-const FEATURED_ORDER = ["dubai", "vietnam", "thailand", "singapore", "europe", "malaysia"];
+const FEATURED_ORDER = ["dubai", "vietnam", "thailand", "singapore", "indonesia", "malaysia"];
 export const featuredDestinations = FEATURED_ORDER.map(
   (slug) => destinations.find((d) => d.slug === slug)!,
 );
@@ -752,11 +644,6 @@ export const departures: Departure[] = [
     "Universal Studios",
     "Gardens by the Bay",
   ]),
-  departure("europe", "europe", "Europe", "April to September", [
-    "Flights",
-    "3 countries",
-    "Indian dinners",
-  ]),
   departure("indonesia", "bali", "Indonesia (Bali)", "April to October", [
     "Flights",
     "Nusa Penida",
@@ -768,8 +655,7 @@ export const departures: Departure[] = [
 export const AREAS: { value: Area; label: string }[] = [
   { value: "asia", label: "Asia" },
   { value: "gulf", label: "Gulf" },
-  { value: "europe", label: "Europe" },
-  { value: "india", label: "India and neighbours" },
+  { value: "india", label: "South Asia" },
 ];
 
 const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
@@ -779,7 +665,7 @@ export const whyYeto = [
   {
     icon: "globe",
     title: `${inWords(destinations.length)[0].toUpperCase()}${inWords(destinations.length).slice(1)} destinations`,
-    body: `India plus ${inWords(destinations.length - 1)} places across Asia, the Gulf and Europe.`,
+    body: "Holidays across Asia and the Gulf.",
   },
   {
     icon: "handshake",

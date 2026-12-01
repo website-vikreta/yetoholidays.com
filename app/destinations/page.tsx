@@ -9,7 +9,7 @@ import { destinations } from "@/lib/data";
 export const metadata: Metadata = {
   title: "All Destinations",
   description:
-    "Browse every Yeto Holidays destination: India, Europe, Dubai, Singapore, Malaysia, Vietnam, Thailand, Indonesia, Sri Lanka, Nepal and Bhutan.",
+    "Browse every Yeto Holidays destination: Dubai, Singapore, Malaysia, Vietnam, Thailand, Indonesia, Sri Lanka, Nepal and Bhutan.",
 };
 
 export default function DestinationsPage() {
@@ -39,7 +39,7 @@ export default function DestinationsPage() {
             Every Yeto destination
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
-            Holidays across India, Asia, the Gulf and Europe.
+            Holidays across Asia and the Gulf.
           </p>
         </div>
       </section>
