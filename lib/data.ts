@@ -32,8 +32,8 @@ export type Package = {
   inclusions: string[];
 };
 
-/** ISO country code for the flag icon. */
-export type FlagCode = "AE" | "VN" | "TH" | "SG" | "MY" | "ID" | "LK" | "NP" | "BT";
+/** ISO country code for the flag icon. Europe uses the EU flag. */
+export type FlagCode = "AE" | "VN" | "TH" | "SG" | "EU" | "MY" | "ID" | "IN" | "LK" | "NP" | "BT" | "MV";
 
 /** Groups used by the destination filter chips. */
 export type Area = "asia" | "gulf" | "india";
@@ -119,6 +119,22 @@ export const EXPERIENCE_IMAGES = {
 
 /** Destinations are listed in the order they appear on /destinations. */
 export const destinations: Destination[] = [
+  {
+    slug: "maldives",
+    name: "Maldives",
+    flag: "MV",
+    code: "MLE",
+    country: "Maldives",
+    region: "international",
+    area: "asia",
+    places: "Malé, Ari Atoll, Maafushi",
+    highlights: ["Overwater villas", "Coral reefs", "Sandbank picnics", "Sunset cruise"],
+    images: [U("1514282401047-d79a71a590e8"), U("1573843981267-be1999ff37cd")],
+    bestTime: "November to April",
+    blurb: "Island resorts and overwater villas, each on its own island, reached by speedboat or seaplane from Malé. Tell us your dates and budget and we will plan the stay.",
+    featured: false,
+    packages: [],
+  },
   {
     slug: "dubai",
     name: "Dubai",
@@ -579,8 +595,8 @@ export const destinations: Destination[] = [
 export const getDestination = (slug: string) =>
   destinations.find((d) => d.slug === slug);
 
-/** Home page features these six, in this order. */
-const FEATURED_ORDER = ["dubai", "vietnam", "thailand", "singapore", "indonesia", "malaysia"];
+/** Home page features these six, in this order. Maldives leads; it has no package yet, so its card says price on request. */
+const FEATURED_ORDER = ["maldives", "dubai", "vietnam", "thailand", "singapore", "europe"];
 export const featuredDestinations = FEATURED_ORDER.map(
   (slug) => destinations.find((d) => d.slug === slug)!,
 );
