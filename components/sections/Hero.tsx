@@ -2,9 +2,9 @@ import Link from "next/link";
 import HeroShell from "@/components/sections/HeroShell";
 import QuickPlanTicket from "@/components/sections/QuickPlanTicket";
 import Parallax from "@/components/motion/Parallax";
-import SmartImage from "@/components/SmartImage";
+import Backdrop from "@/components/ui/Backdrop";
 import { ArrowRight, ButtonLink } from "@/components/ui";
-import { HERO_IMAGES } from "@/lib/data";
+import { HERO_SLIDES } from "@/lib/data";
 
 /** A soft cloud blob, white at low opacity. Decorative. */
 function Cloud({ className }: { className: string }) {
@@ -36,13 +36,7 @@ export default function Hero() {
       {/* 1. Background photo, taller than the frame so it can move. */}
       <div className="absolute inset-0 overflow-hidden">
         <Parallax speed={0.35} className="absolute inset-x-0 -inset-y-[18%]">
-          <SmartImage
-            src={HERO_IMAGES}
-            alt="Boats among the limestone islands of Ha Long Bay, Vietnam"
-            className="h-full w-full"
-            sizes="100vw"
-            priority
-          />
+          <Backdrop slides={HERO_SLIDES} overlay="none" priority />
         </Parallax>
       </div>
       {/* Dark gradient from the bottom and the left keeps the text at 4.5 to 1 or better. */}
@@ -74,7 +68,7 @@ export default function Hero() {
               Plan your next holiday with Yeto
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
-              International and domestic trips, group departures, honeymoons and
+              International trips, group departures, honeymoons and
               corporate travel, planned by our team in Nagpur.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">

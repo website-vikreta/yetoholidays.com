@@ -7,7 +7,14 @@ import { site, whatsappLink } from "@/lib/site";
 const INPUT_CLASS =
   "w-full rounded-xl border border-ocean-900/15 bg-white px-4 py-3 text-ocean-900 placeholder:text-ocean-900/40 focus:border-ocean-600 focus:outline-none focus:ring-2 focus:ring-ocean-600/20";
 
+// Added to a required field that is empty after a submit attempt.
+const INVALID_CLASS = " !border-red-500 focus:!border-red-500 focus:!ring-red-500/20";
+const ERROR_CLASS = "mt-1.5 text-sm font-medium text-red-700";
+
 const LABEL_CLASS = "mb-1.5 block text-sm font-medium text-ocean-900";
+
+// Catches a missing @ or dot, spaces and a one-letter ending. Real delivery is not checked.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const TRIP_TYPES = ["Family", "Honeymoon", "Group", "Corporate", "Solo"] as const;
 
@@ -17,11 +24,14 @@ type FormState = {
   phone: string;
   destination: string;
   month: string;
-  travellers: string;
+  adults: string;
+  children: string;
   tripType: (typeof TRIP_TYPES)[number];
   budget: string;
   message: string;
 };
+
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 function buildWhatsAppMessage(form: FormState): string {
   const destinationLabel =
@@ -38,7 +48,7 @@ function buildWhatsAppMessage(form: FormState): string {
     form.phone ? `Phone: ${form.phone}` : null,
     `Destination: ${destinationLabel || "-"}`,
     form.month ? `Travel month: ${form.month}` : null,
-    form.travellers ? `Travellers: ${form.travellers}` : null,
+    `Travellers: ${plural(Number(form.adults) || 1, "adult")}${Number(form.children) > 0 ? `, ${plural(Number(form.children), "child", "children")}` : ""}`,
     `Trip type: ${form.tripType}`,
     form.budget ? `Approx. budget per person: ${form.budget}` : null,
     form.message ? `Message: ${form.message}` : null,
@@ -48,7 +58,7 @@ function buildWhatsAppMessage(form: FormState): string {
 }
 
 /** Values the hero ticket and destination pages put in the URL, read on the server. */
-export type PlanInitial = { destination: string; month: string; travellers: string };
+export type PlanInitial = { destination: string; month: string; adults: string; children: string };
 
 export default function PlanForm({ initial }: { initial: PlanInitial }) {
   // "bali" was its own destination in the first demo; it now lives in Indonesia.
@@ -62,13 +72,22 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
       ? initialDestination
       : "",
     month: initial.month,
-    travellers: initial.travellers,
+    adults: initial.adults,
+    children: initial.children,
     tripType: "Family",
     budget: "",
     message: "",
   });
-  const [error, setError] = useState<string | null>(null);
+  // Set on the first submit; after that, empty required fields stay red until filled.
+  const [attempted, setAttempted] = useState(false);
+  const missingName = attempted && !form.name.trim();
+  const missingContact = attempted && !form.email.trim() && !form.phone.trim();
   const [submitted, setSubmitted] = useState(false);
+  const [emailTouched, setEmailTouched] = useState(false);
+  const emailError =
+    emailTouched && form.email.trim() && !EMAIL_RE.test(form.email.trim())
+      ? "That email address does not look right. Check it for a missing @ or domain, for example name@example.com."
+      : null;
 
   const waMessage = useMemo(() => buildWhatsAppMessage(form), [form]);
   const waHref = whatsappLink(waMessage);
@@ -82,16 +101,21 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    setEmailTouched(true);
     if (!form.name.trim()) {
-      setError("Please tell us your name.");
+      document.getElementById("name")?.focus();
       return;
     }
     if (!form.email.trim() && !form.phone.trim()) {
-      setError("Please share an email or phone number so we can reach you.");
+      document.getElementById("phone")?.focus();
+      return;
+    }
+    if (form.email.trim() && !EMAIL_RE.test(form.email.trim())) {
+      setError(null);
+      document.getElementById("email")?.focus();
       return;
     }
 
-    setError(null);
     setSubmitted(true);
   };
 
@@ -173,9 +197,16 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
             required
             value={form.name}
             onChange={(e) => update("name", e.target.value)}
-            className={INPUT_CLASS}
+            aria-invalid={missingName ? true : undefined}
+            aria-describedby={missingName ? "name-error" : undefined}
+            className={INPUT_CLASS + (missingName ? INVALID_CLASS : "")}
             placeholder="Your name"
           />
+          {missingName ? (
+            <p id="name-error" role="alert" className={ERROR_CLASS}>
+              Please tell us your name.
+            </p>
+          ) : null}
         </div>
 
         <div>
@@ -188,7 +219,9 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
             type="tel"
             value={form.phone}
             onChange={(e) => update("phone", e.target.value)}
-            className={INPUT_CLASS}
+            aria-invalid={missingContact ? true : undefined}
+            aria-describedby={missingContact ? "contact-error" : undefined}
+            className={INPUT_CLASS + (missingContact ? INVALID_CLASS : "")}
             placeholder="Your phone number"
           />
         </div>
@@ -203,9 +236,16 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
             type="email"
             value={form.email}
             onChange={(e) => update("email", e.target.value)}
-            className={INPUT_CLASS}
+            aria-invalid={missingContact ? true : undefined}
+            aria-describedby={missingContact ? "contact-error" : undefined}
+            className={INPUT_CLASS + (missingContact ? INVALID_CLASS : "")}
             placeholder="Your email"
           />
+          {missingContact ? (
+            <p id="contact-error" role="alert" className={ERROR_CLASS}>
+              Please share an email or phone number so we can reach you.
+            </p>
+          ) : null}
         </div>
 
         <div>
@@ -244,16 +284,35 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
         </div>
 
         <div>
-          <label htmlFor="travellers" className={LABEL_CLASS}>
-            Number of travellers
+          <label htmlFor="adults" className={LABEL_CLASS}>
+            Adults
           </label>
           <input
-            id="travellers"
-            name="travellers"
+            id="adults"
+            name="adults"
             type="number"
             min={1}
-            value={form.travellers}
-            onChange={(e) => update("travellers", e.target.value)}
+            max={20}
+            inputMode="numeric"
+            value={form.adults}
+            onChange={(e) => update("adults", e.target.value)}
+            className={INPUT_CLASS}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="children" className={LABEL_CLASS}>
+            Children
+          </label>
+          <input
+            id="children"
+            name="children"
+            type="number"
+            min={0}
+            max={20}
+            inputMode="numeric"
+            value={form.children}
+            onChange={(e) => update("children", e.target.value)}
             className={INPUT_CLASS}
           />
         </div>
@@ -279,7 +338,7 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
           </select>
         </div>
 
-        <div className="sm:col-span-2">
+        <div>
           <label htmlFor="budget" className={LABEL_CLASS}>
             Approximate budget per person
           </label>
@@ -309,15 +368,6 @@ export default function PlanForm({ initial }: { initial: PlanInitial }) {
           />
         </div>
       </div>
-
-      {error && (
-        <p
-          role="alert"
-          className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
-        >
-          {error}
-        </p>
-      )}
 
       <button
         type="submit"
